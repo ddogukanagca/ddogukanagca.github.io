@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doğukan Ağca</title>
+<meta name="description" content="Bilgisayar mühendisliği öğrencisi Doğukan Ağca'nın yapay zekâ, web ve oyun projeleri. Hepsi aynı küplerden kuruluyor ve sayfada çalışıyor.">
+<meta name="theme-color" content="#3B2A6B">
+<meta property="og:title" content="Doğukan Ağca">
+<meta property="og:description" content="Yapay zekâ, web ve oyun projeleri. Hepsi aynı küplerden kuruluyor.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ddogukanagca.github.io/">
+<meta property="og:image" content="https://ddogukanagca.github.io/paylasim.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Küplerden kurulmuş bir şehir: her bina Doğukan Ağca'nın bir projesi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://ddogukanagca.github.io/">
+<link rel="icon" href="simge.svg" type="image/svg+xml">
+<link rel="preload" href="yazi/handjet-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="kutuphane/three.js">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="atla" href="#labirent" data-i="atla">Projelere geç</a>
+<svg hidden>
+  <symbol id="s-gmail" viewBox="0 0 24 24"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></symbol>
+  <symbol id="s-github" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+</svg>
+<canvas id="tuval" aria-hidden="true"></canvas>
+
+<header>
+  <a class="isim" href="#giris">Doğukan Ağca</a>
+  <nav aria-label="Ana menü" data-ia="menu">
+    <button type="button" id="menu-dugme" aria-expanded="false" aria-controls="menu" data-i="projeler">Projeler</button>
+    <a href="https://github.com/ddogukanagca">GitHub</a>
+    <button type="button" id="dil" lang="en" aria-label="EN, switch to English">EN</button>
+  </nav>
+  <div id="menu" hidden>
+    <a href="#labirent" data-i="b1">Labirent Çözücü</a>
+    <a href="#xox" data-i="b2">Yenilmeyen XOX</a>
+    <a href="#araba" data-i="b3">Öğrenen Araba</a>
+    <a href="#yilan" data-i="b4">Öğrenen Yılan</a>
+    <a href="#kapan">KAPAN</a>
+    <a href="#soguk">Soğuk Okuma</a>
+    <a href="#dil-sahne" data-i="b7">Morpik dili</a>
+    <a href="#yapay">Morpik AI</a>
+    <a href="#iletisim" data-i="b9">İletişim</a>
+  </div>
+</header>
+
+<main>
+<section id="giris" data-sahne="Sehir">
+  <div class="icerik">
+    <h1>Doğukan <br>Ağca</h1>
+    <p class="ana" data-i="girisAna">Bilgisayar mühendisliği 3. sınıf öğrencisiyim. Yapay zekâ, web ve oyun projeleri yapıyorum.</p>
+    <p class="sehir-adi" data-i="sehirAdi">Proje şehri</p>
+    <p data-i="girisAlt">Her bina bir projem, boş arsalar sıradakiler için. Birini seç, içine gir.</p>
+    <p class="adres"><a href="mailto:ddogukanaagca@gmail.com"><svg class="simge" aria-hidden="true"><use href="#s-gmail"/></svg>ddogukanaagca@gmail.com</a> <a href="https://github.com/ddogukanagca"><svg class="simge" aria-hidden="true"><use href="#s-github"/></svg>github.com/ddogukanagca</a></p>
+  </div>
+  <!-- Sıra, js/sahneler.js içindeki ARSALAR ile aynı. -->
+  <nav id="tabelalar" aria-label="Şehirdeki projeler" data-ia="sehir" inert>
+    <span data-i="yakinda">Yakında</span>
+    <a href="#labirent" data-i="t1">Labirent</a>
+    <a href="#xox">XOX</a>
+    <a href="#araba" data-i="t3">Araba</a>
+    <a href="#yilan" data-i="t4">Yılan</a>
+    <span data-i="yakinda">Yakında</span>
+    <a href="#kapan">KAPAN</a>
+    <a href="#soguk">Soğuk Okuma</a>
+    <a href="#dil-sahne">Morpik dili</a>
+    <a href="#yapay">Morpik AI</a>
+    <span data-i="yakinda">Yakında</span>
+  </nav>
+</section>
+
+<section id="labirent" data-sahne="Labirent">
+  <div class="icerik">
+    <h2 data-i="b1">Labirent Çözücü</h2>
+    <p class="ana" data-i="labAna">Beş yol bulma algoritmasını aynı labirentte yarıştıran site.</p>
+    <p data-i="labAlt">Morpik bulunan yolu yürüyor. Yöntemi değiştir, baktığı kare sayısı nasıl değişiyor gör.</p>
+    <div class="oyna">
+      <div class="secim" role="group" aria-label="Yöntem" data-ia="yontem">
+        <button type="button" data-is="yontem" data-d="astar" aria-pressed="true">A*</button>
+        <button type="button" data-is="yontem" data-d="bfs" aria-pressed="false">BFS</button>
+        <button type="button" data-is="yontem" data-d="dfs" aria-pressed="false">DFS</button>
+      </div>
+      <button type="button" data-is="labirentYeni" data-i="yeniLab">Yeni labirent</button>
+    </div>
+    <p class="durum"></p>
+    <p class="bag"><a class="dolu" href="https://ddogukanagca.github.io/labirent-cozucu/" data-i="ac">Siteyi aç</a> <a href="https://github.com/ddogukanagca/labirent-cozucu" data-i="kod">Kodu gör</a></p>
+  </div>
+</section>
+
+<section id="xox" data-sahne="Xox">
+  <div class="icerik">
+    <h2 data-i="b2">Yenilmeyen XOX</h2>
+    <p class="ana" data-i="xoxAna">Kazanamazsın, en fazla berabere kalırsın.</p>
+    <p data-i="xoxAlt">Morpik oyunun sonuna kadar düşünüp en iyi hamleyi seçiyor. Tahtaya dokun, X sensin.</p>
+    <div class="oyna">
+      <button type="button" data-is="xoxYeni" data-i="yeniOyun">Yeni oyun</button>
+      <div class="klavye" role="group" aria-label="XOX tahtası" data-ia="xoxTahta"></div>
+    </div>
+    <p class="durum" role="status"></p>
+    <p class="bag"><a class="dolu" href="https://ddogukanagca.github.io/yenilmeyen-xox/" data-i="ac">Siteyi aç</a> <a href="https://github.com/ddogukanagca/yenilmeyen-xox" data-i="kod">Kodu gör</a></p>
+  </div>
+</section>
+
+<section id="araba" data-sahne="Araba">
+  <div class="icerik">
+    <h2 data-i="b3">Öğrenen Araba</h2>
+    <p class="ana" data-i="arabaAna">Bu 40 arabaya sürmeyi kimse öğretmedi.</p>
+    <p data-i="arabaAlt">Şu an senin tarayıcında öğreniyorlar. İyi sürenlerin beyni sonraki nesle geçiyor, birkaç nesil sonra tur atıyorlar.</p>
+    <div class="oyna">
+      <button type="button" data-is="arabaHiz" aria-pressed="false" data-i="hizlandir">Hızlandır</button>
+      <button type="button" data-is="arabaBastan" data-i="bastan">Baştan öğret</button>
+    </div>
+    <p class="durum"></p>
+    <p class="bag"><a class="dolu" href="https://ddogukanagca.github.io/ogrenen-araba/" data-i="ac">Siteyi aç</a> <a href="https://github.com/ddogukanagca/ogrenen-araba" data-i="kod">Kodu gör</a></p>
+  </div>
+</section>
+
+<section id="yilan" data-sahne="YilanSahne">
+  <div class="icerik">
+    <h2 data-i="b4">Öğrenen Yılan</h2>
+    <p class="ana" data-i="yilanAna">Yaklaşık 3000 oyun oynayarak öğrenmiş bir yılan.</p>
+    <p data-i="yilanAlt">Tahtayı görmüyor, yalnız 11 küçük bilgiyle karar veriyor. Burada oynayan, projedeki eğitilmiş beynin kendisi.</p>
+    <div class="oyna"><button type="button" data-is="yilanHiz" aria-pressed="false" data-i="hizlandir">Hızlandır</button></div>
+    <p class="durum"></p>
+    <p class="bag"><a class="dolu" href="https://github.com/ddogukanagca/ogrenen-yilan" data-i="kod">Kodu gör</a></p>
+  </div>
+</section>
+
+<section id="kapan" data-sahne="Kapan">
+  <div class="icerik">
+    <h2>KAPAN</h2>
+    <p class="ana" data-i="kapanAna">20 kişiye kadar arkadaşlarınla oynadığın, dokuz modlu voksel oyun.</p>
+    <p><span data-i="kapanAlt">Godot ile yaptım. Tarayıcıdan ve bilgisayardan aynı odaya giriliyor.</span> <span data-i="kapanSec">Bir karoya dokun, modun kuralını gör.</span></p>
+    <div class="oyna">
+      <button type="button" data-is="kapanSira" data-i="mSira">Sıradaki mod</button>
+    </div>
+    <p class="durum" aria-live="off"></p>
+    <p class="bag"><a class="dolu" href="https://kapan-dun.vercel.app" data-i="oyna">Oyna</a> <a href="https://github.com/ddogukanagca/kapan" data-i="kod">Kodu gör</a></p>
+  </div>
+</section>
+
+<section id="soguk" data-sahne="Soguk">
+  <div class="icerik">
+    <h2>Soğuk Okuma</h2>
+    <p class="ana" data-i="sogukAna">Belgeleri oku, yalanı yakala, katili bul.</p>
+    <p data-i="sogukAlt">50 davalık Türkçe polisiye bulmaca oyunu. İfadelerdeki çelişkiyi buluyor, şüpheliyi sorguluyorsun. 3B arşiv odası baştan sona kodla üretiliyor.</p>
+    <p class="bag"><a class="dolu" href="https://soguk-okuma.vercel.app" data-i="oyna">Oyna</a> <a href="https://github.com/ddogukanagca/soguk-okuma" data-i="kod">Kodu gör</a></p>
+  </div>
+</section>
+
+<section id="dil-sahne" data-sahne="Dil">
+  <div class="icerik">
+    <h2 data-i="b7">Morpik dili</h2>
+    <p class="ana" data-i="dilAna">Türkçe komutlarla kod yazılan küçük bir programlama dili.</p>
+    <p data-i="dilAlt">Bir örneğe bas, sonucu tahtada gör. Kodu değiştirip yeniden çalıştırabilirsin.</p>
+    <div class="ornekler" role="group" aria-label="Örnek programlar" data-ia="ornekler">
+      <button type="button" data-is="ornek" data-d="selam" aria-pressed="false" data-i="oSelam">Yazı yaz</button>
+      <button type="button" data-is="ornek" data-d="topla" aria-pressed="false" data-i="oTopla">Topla</button>
+      <button type="button" data-is="ornek" data-d="tekrar" aria-pressed="false" data-i="oTekrar">Tekrarla</button>
+    </div>
+    <form class="kutu" id="kod-formu">
+      <label class="gizli" for="kod" data-i="kodSatiri">Morpik kodu</label>
+      <textarea id="kod" rows="3" maxlength="2000" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      <button type="submit" data-i="calistir">Çalıştır</button>
+    </form>
+    <form class="kutu" id="cevap-formu" hidden>
+      <label for="cevap" id="cevap-soru"></label>
+      <div><input id="cevap" maxlength="60" autocomplete="off"> <button type="submit" data-i="gonder">Cevapla</button> <button type="button" data-is="kodDurdur" data-i="durdur">Durdur</button></div>
+    </form>
+    <div id="cikti" class="gizli" role="log" aria-label="Çıktı" data-ia="cikti"></div>
+    <p class="durum" role="status"></p>
+    <p class="bag"><a class="dolu" href="https://ddogukanagca.github.io/morpik-dili/" data-i="ac">Siteyi aç</a> <a href="https://github.com/ddogukanagca/morpik-dili" data-i="kod">Kodu gör</a></p>
+  </div>
+</section>
+
+<section id="yapay" data-sahne="Yapay">
+  <div class="icerik">
+    <h2>Morpik AI</h2>
+    <p class="ana" data-i="yapayAna">Bilgisayarında yaşayan yardımcı maskot.</p>
+    <p data-i="yapayAlt">Sorunun cevabını dosyalarında buluyor, bozuk Python kodunu düzeltiyor. Hiçbir dosyan internete çıkmıyor.</p>
+    <div class="oyna"><div class="secim" role="group" aria-label="Morpik ne yapsın" data-ia="mod">
+      <button type="button" data-is="mod" data-d="ara" aria-pressed="true" data-i="modAra">Dosyada ara</button>
+      <button type="button" data-is="mod" data-d="tamir" aria-pressed="false" data-i="modTamir">Kod tamir et</button>
+    </div></div>
+    <form class="kutu" id="sor-formu">
+      <label class="gizli" for="soru" data-i="soruEtiket">Sorun</label>
+      <div><input id="soru" value="deadlock nedir" maxlength="80" autocomplete="off" lang="tr"> <button type="submit" data-i="sor">Sor</button></div>
+      <div class="ornekler" lang="tr">
+        <button type="button" data-is="soruSor">mercimek çorbası kaç dakika pişer</button>
+        <button type="button" data-is="soruSor">projenin teslim tarihi ne zaman</button>
+      </div>
+    </form>
+    <div class="kutu" id="tamir" hidden>
+      <div id="onay" hidden><button type="button" class="dolu" data-is="izinVer" data-i="izinVer">İzin ver</button> <button type="button" data-is="reddet" data-i="reddet">Reddet</button></div>
+      <button type="button" data-is="tamirBaslat" data-i="tamirBastan">Baştan göster</button>
+      <p data-i="tamirNot">Bu bir canlandırma, gerçeği uygulamada.</p>
+    </div>
+    <p class="durum" role="status"></p>
+    <p class="bag"><a class="dolu" href="https://github.com/ddogukanagca/morpik-ai" data-i="kod">Kodu gör</a></p>
+  </div>
+</section>
+
+<section id="iletisim" data-sahne="Iletisim">
+  <div class="icerik">
+    <h2 data-i="iletBaslik">Bana yaz</h2>
+    <p class="ana" data-i="iletAna">Staj, proje ya da bir fikir için bana ulaşabilirsin.</p>
+    <p class="bag"><a class="dolu" href="mailto:ddogukanaagca@gmail.com"><svg class="simge" aria-hidden="true"><use href="#s-gmail"/></svg>ddogukanaagca@gmail.com</a> <a href="https://github.com/ddogukanagca"><svg class="simge" aria-hidden="true"><use href="#s-github"/></svg>github.com/ddogukanagca</a></p>
+    <h3 data-i="digerleri">Geliştirdiğim projeler</h3>
+    <ul>
+      <li><a href="https://github.com/ddogukanagca/hayal-yilan">Hayal Yılan</a> <span data-i="hayal">Yılan oyununu kodu olmadan hayal eden bir sinir ağı. Üstünde çalışıyorum, sonradan yayınlanacak.</span></li>
+      <li><a href="https://github.com/ddogukanagca/dijital_ikiz">Dijital İkiz</a> <span data-i="ikiz">Bir konuyu ne kadar bildiğini ölçen Python uygulaması.</span></li>
+    </ul>
+    <p><a href="#giris" data-i="basa">Başa dön</a></p>
+  </div>
+</section>
+</main>
+
+<nav class="adimlar" aria-label="Bölümler" data-ia="bolumler"></nav>
+<script type="module" src="js/ana.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+# Yayına ve GitHub'a girmeyenler
+.claude/
+github-taslaklari/
+siteler.md
+# Yalnız siteler.md içindeki promptlar için duran yazı tipleri
+yazi/anybody-*
+yazi/shantell-*
+yazi/Anybody-LICENSE.txt
+yazi/ShantellSans-LICENSE.txt
