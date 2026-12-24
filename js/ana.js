@@ -150,7 +150,7 @@ function olc() {
 // Sahnenin sığması için gereken uzaklık ve ekrandaki yeri.
 function bakis(k) {
   const kisa = boy <= 740;
-  const y = k.yer === "giris" ? (dar ? [0, 0.065, 1, kisa ? 0.38 : 0.42] : [0.3, 0.13, 0.665, 0.86]) : dar ? [0, 0.07, 1, kisa ? 0.36 : 0.43] : [0.415, 0.04, 0.535, 0.92];
+  const y = k.yer === "giris" ? (dar && boy <= 500 && en > boy ? [0.46, 0.12, 0.53, 0.86] : dar ? [0, 0.065, 1, kisa ? 0.38 : 0.42] : en < 1150 ? [0.345, 0.13, 0.62, 0.86] : [0.3, 0.13, 0.665, 0.86]) : dar ? [0, 0.07, 1, kisa ? 0.36 : 0.43] : [0.415, 0.04, 0.535, 0.92];
   const tv = Math.tan((goz.fov * Math.PI) / 360), c = Math.abs(Math.cos(k.sap)), s = Math.abs(Math.sin(k.sap));
   const g = k.gen * c + k.der * s, d = k.der * c + k.gen * s, yk = d * Math.sin(k.egim) + k.boyu * Math.cos(k.egim) + 2;
   const u = (dar ? 0.99 : 0.93) * Math.max((g + 1) / 2 / (tv * goz.aspect * y[2]), yk / 2 / (tv * y[3])) + (d / 2) * Math.cos(k.egim) * 0.9;
